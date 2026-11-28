@@ -1,8 +1,19 @@
-kilix-95 (0.2.3+packaging6+capture1) UNRELEASED; urgency=medium
+kilix-95 (0.2.3+packaging7+capture1) UNRELEASED; urgency=medium
 
-  * Expose pane capture controls and shared format options in Settings.
+  * Retain pane capture settings for SDKs that advertise them.
 
- -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 27 Nov 2026 17:20:21 -0800
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 27 Nov 2026 17:23:22 -0800
+
+kilix-95 (0.2.3+packaging7) UNRELEASED; urgency=medium
+
+  * Local RC1 candidate of work/0.2.4-integration 040f475.
+    Add Local Models (llama.cpp) to Programs, Neuronte faces from 17 to
+    32 px and Latin-1, tab-status settings, and the redrawn wallpaper.
+    Opening EnCodec files in Media Player stays as in packaging6.
+    Settings offers the pane screenshot button and its image and recording
+    formats, matching the shared SDK.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 27 Nov 2026 07:23:13 +0000
 
 kilix-95 (0.2.3+packaging6) UNRELEASED; urgency=medium
 
