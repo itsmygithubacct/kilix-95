@@ -339,6 +339,8 @@ class Desk:
         if term is not None:
             self.tick_hooks.append(self.paperclips.tick)
             self.tick_hooks.append(self.shell.poll_applications)
+            if self.shell.power_button_runtime:
+                self.tick_hooks.append(self.shell.poll_power_button)
             self.shell.poll_applications()
         self.mouse_owner = None
         self._owner_btn = 0           # button that captured mouse_owner/drag

@@ -10,6 +10,7 @@ into new kilix tabs/windows over kitty remote control; X11 apps go through
 dispatcher.
 """
 import configparser
+import json
 import os
 import shutil
 import stat
@@ -146,6 +147,8 @@ class Shell:
         self._application_result = None
         self._application_worker = None
         self._application_scan_after = 0
+        self.power_button_runtime = os.environ.get("PLEB_POWER_BUTTON_RUNTIME")
+        self._shutdown_window = None
         self.refresh()
 
     def poll_applications(self, now=None):
@@ -1883,10 +1886,50 @@ class Shell:
         desk.wm.add(win)
         return win
 
+    def poll_power_button(self, _now):
+        runtime = self.power_button_runtime
+        if not runtime:
+            return
+        try:
+            directory = os.open(runtime, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                info = os.fstat(directory)
+                if info.st_uid != os.geteuid() or info.st_mode & 0o077:
+                    return
+                fd = os.open("request.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                             dir_fd=directory)
+                with os.fdopen(fd, "rb") as stream:
+                    info = os.fstat(stream.fileno())
+                    if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid():
+                        return
+                    data = stream.read(513)
+                    os.unlink("request.json", dir_fd=directory)
+            finally:
+                os.close(directory)
+            if len(data) > 512:
+                return
+            request = json.loads(data)
+        except (OSError, ValueError):
+            return
+        if (isinstance(request, dict)
+                and request.get("schema") == "pleb.power-button-session/v1"
+                and request.get("action") == "kilix95.shutdown_dialog"
+                and request.get("show_dialog") is True
+                and request.get("poweroff") is False
+                and request.get("suspend") is False):
+            self.shutdown_dialog()
+
     def shutdown_dialog(self):
+        if self._shutdown_window is not None:
+            self.desk.wm.activate(self._shutdown_window)
+            return
         desk = self.desk
+        def clear():
+            self._shutdown_window = None
+
         win = wm.Window(desk, f"Shut Down {T.PRODUCT_NAME}", 300, 250,
-                        icon="shutdown", resizable=False, modal=True)
+                        icon="shutdown", resizable=False, modal=True, on_close=clear)
+        self._shutdown_window = win
         cw, ch = win.client_size()
         win.add(W.Label(14, 12, "What do you want to do?"))
 

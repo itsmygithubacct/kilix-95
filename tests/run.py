@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # shell inherits them and `command -v` reports them as real commands, so a test
 # asking "is X installed" would be answering about the operator's shell rather
 # than about its sandbox.
-STACK_PREFIXES = ("GPU_TERMINAL_", "KILIX", "KITTY_", "BASH_FUNC_")
+STACK_PREFIXES = ("GPU_TERMINAL_", "KILIX", "KITTY_", "BASH_FUNC_", "PLEB_POWER_BUTTON_RUNTIME")
 # Exercise every worker action and Unicode case even on a busy test host.
 TEST_TIMEOUTS = {"test_ptysessions_worker_errors.py": 90}
 

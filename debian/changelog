@@ -1,3 +1,9 @@
+kilix-95 (0.2.3+packaging7+capture1+wizard1+power1) UNRELEASED; urgency=medium
+
+  * Open the shutdown dialog for Pleb power-button requests.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Sat, 28 Nov 2026 11:43:07 -0000
+
 kilix-95 (0.2.3+packaging7+capture1+wizard1) UNRELEASED; urgency=medium
 
   * Explain wizard licence prompts and report refused Amp model setups.
