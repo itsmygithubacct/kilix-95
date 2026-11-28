@@ -41,7 +41,12 @@ with H.desktop_dir() as temporary:
                         second.settimeout(1)
                         second.sendto(bytes([2]), other.path)
                         other.receive()
-                        assert second.recv(2) == bytes([0]) and desk.wm.active is dialog
+                        assert second.recv(2) == bytes([0])
+                        refusal = desk.wm.active
+                        assert 'already open' in refusal.widgets[0].text
+                        assert desk.amp_setup_prompt is host
+                        refusal.close()
+                        assert desk.wm.active is dialog
                 finally:
                     other.close()
                 dialog.request_close()
@@ -59,7 +64,21 @@ with H.desktop_dir() as temporary:
                     assert player.recv(2) == bytes([expected])
                 player.send(b'unrecognized')
                 host.receive()
+                assert player.recv(2) == bytes([0])
+                refusal = desk.wm.active
+                assert 'does not recognise' in refusal.widgets[0].text
                 assert host.pending is None
+                refusal.close()
+                with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as unbound:
+                    unbound.sendto(b'\xff', host.path)
+                    host.receive()
+                    refusal = desk.wm.active
+                    assert 'does not recognise' in refusal.widgets[0].text
+                    refusal.close()
+                    unbound.sendto(bytes([1]), host.path)
+                    host.receive()
+                    assert 'cannot reply to Amp' in desk.wm.active.widgets[0].text
+                    assert host.pending is None
     finally:
         host.close()
     assert not os.path.exists(host.path)

@@ -45,15 +45,24 @@ class AmpModelSetup:
             except OSError:
                 pass  # The player may have closed or moved on to another track.
 
+    def refuse(self, peer, message):
+        if peer:
+            self.reply(peer, False)
+        wm.msgbox(self.desk, 'EnCodec model setup', message, icon='error')
+
     def receive(self):
         try:
             data, peer = self.socket.recvfrom(2)
         except BlockingIOError:
             return
-        if data not in PROFILES or not peer:
+        if data not in PROFILES:
+            self.refuse(peer, 'Amp does not recognise the requested EnCodec profile.')
+            return
+        if not peer:
+            self.refuse(peer, 'Model setup cannot reply to Amp. Reopen the player and try again.')
             return
         if getattr(self.desk, 'amp_setup_prompt', None) is not None:
-            self.reply(peer, False)
+            self.refuse(peer, 'An EnCodec setup window is already open. Finish it before trying again.')
             return
         self.pending = peer
         self.desk.amp_setup_prompt = self
