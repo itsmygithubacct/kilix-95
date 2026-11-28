@@ -1,3 +1,9 @@
+kilix-95 (0.2.3+packaging6+capture1) UNRELEASED; urgency=medium
+
+  * Expose pane capture controls and shared format options in Settings.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 27 Nov 2026 17:20:21 -0800
+
 kilix-95 (0.2.3+packaging6) UNRELEASED; urgency=medium
 
   * Open EnCodec files from the file manager in Media Player.
