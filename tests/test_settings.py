@@ -208,6 +208,17 @@ with conf("font_size 12\n") as path:
     doom.checked = False
     lights.checked = False
     super_kilix.checked = False
+    capture = "KILIX_CHROME_BUTTON_SCREENSHOT" in settings.shared_settings.MANAGED_KEYS
+    if capture:
+        _, capture_button = win.fields["KILIX_CHROME_BUTTON_SCREENSHOT"]
+        _, image_format = win.fields[settings.shared_settings.CAPTURE_IMAGE_FORMAT_KEY]
+        _, video_format = win.fields[settings.shared_settings.CAPTURE_VIDEO_FORMAT_KEY]
+        assert capture_button.checked
+        assert image_format.value == "png"
+        assert video_format.value == "mp4"
+        capture_button.checked = False
+        image_format.index = image_format.options.index("webp")
+        video_format.index = video_format.options.index("webm")
     win._apply()
 
     shared_text = read(win.shared_path)
@@ -223,6 +234,11 @@ with conf("font_size 12\n") as path:
     assert "KILIX_GAME_DOOM=0" in shared_text
     assert "KILIX_GAME_KILIX_LIGHTS=0" in shared_text
     assert "KILIX_GAME_SUPER_KILIX=0" in shared_text
+    if capture:
+        assert "KILIX_CHROME_BUTTON_SCREENSHOT=0" in shared_text
+        assert "KILIX_CAPTURE_IMAGE_FORMAT=webp" in shared_text
+        assert "KILIX_CAPTURE_VIDEO_FORMAT=webm" in shared_text
+        assert "KILIX_CAPTURE_" not in read(path)
     assert "KILIX_CHROME_NETWORK" not in read(path)
 
 

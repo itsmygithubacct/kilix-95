@@ -96,6 +96,15 @@ TOP_BAR = [
     ("KILIX_CHROME_WINDOWS", "Native window taskbar (Pleb)", "bool", "1"),
     ("KILIX_CHROME_SUPER_START", "Lone Super opens Start", "bool", "1"),
 ]
+PANE_CAPTURE = []
+if "KILIX_CHROME_BUTTON_SCREENSHOT" in shared_settings.MANAGED_KEYS:
+    PANE_CAPTURE = [
+        ("KILIX_CHROME_BUTTON_SCREENSHOT", "Screenshot / record pane", "bool", "1"),
+        (shared_settings.CAPTURE_IMAGE_FORMAT_KEY, "Screenshot format", "choice",
+         list(shared_settings.CAPTURE_IMAGE_FORMAT_CHOICES)),
+        (shared_settings.CAPTURE_VIDEO_FORMAT_KEY, "Recording format", "choice",
+         list(shared_settings.CAPTURE_VIDEO_FORMAT_CHOICES)),
+    ]
 PANE_BUTTONS = [
     (
         shared_settings.PANE_CPU_MODE_KEY,
@@ -112,6 +121,7 @@ PANE_BUTTONS = [
     (shared_settings.PANE_GPU_MODE_KEY, "Pane GPU load", "choice",
      list(shared_settings.PANE_GPU_MODE_CHOICES)),
     ("KILIX_CHROME_BUTTON_LOG", "Open pane session log", "bool", "1"),
+    *PANE_CAPTURE,
     ("KILIX_CHROME_BUTTON_SYNCHRONIZE_INPUT", "Synchronize keyboard input", "bool", "1"),
     ("KILIX_CHROME_BUTTON_FONT_INCREASE", "Increase text size", "bool", "1"),
     ("KILIX_CHROME_BUTTON_FONT_DECREASE", "Decrease text size", "bool", "1"),
