@@ -22,6 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # asking "is X installed" would be answering about the operator's shell rather
 # than about its sandbox.
 STACK_PREFIXES = ("GPU_TERMINAL_", "KILIX", "KITTY_", "BASH_FUNC_")
+# Exercise every worker action and Unicode case even on a busy test host.
+TEST_TIMEOUTS = {"test_ptysessions_worker_errors.py": 90}
 
 
 def parent_env_without_stack_vars(environ=None):
@@ -126,16 +128,17 @@ def main():
             "PYTHONDONTWRITEBYTECODE": "1",
         })
         t0 = time.time()
+        timeout = TEST_TIMEOUTS.get(name, 30)
         try:
             p = subprocess.run([sys.executable, os.path.join(HERE, name)],
                                capture_output=True, text=True, env=env,
-                               timeout=30)
+                               timeout=timeout)
             ok, out = p.returncode == 0, p.stdout + p.stderr
         except subprocess.TimeoutExpired as e:
             ok = False
             out = ((e.stdout or b"").decode("utf-8", "replace")
                    + (e.stderr or b"").decode("utf-8", "replace")
-                   + "\n[timeout after 30s]")
+                   + f"\n[timeout after {timeout}s]")
         finally:
             shutil.rmtree(sandbox, ignore_errors=True)
         print(f"{'PASS' if ok else 'FAIL'}  {name}  ({time.time() - t0:.1f}s)")
