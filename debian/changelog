@@ -1,3 +1,9 @@
+kilix-95 (0.2.3+packaging7+capture1+wizard1) UNRELEASED; urgency=medium
+
+  * Explain wizard licence prompts and report refused Amp model setups.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Sat, 28 Nov 2026 11:28:20 +0000
+
 kilix-95 (0.2.3+packaging7+capture1) UNRELEASED; urgency=medium
 
   * Retain pane capture settings for SDKs that advertise them.
