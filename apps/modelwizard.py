@@ -77,7 +77,8 @@ class ModelWizard(wm.Window):
                 f'Temporary disk: {backend.size_text(row["temporary_bytes"])}\n'
                 f'{backend.memory_text(row)}\n\n'
                 'Standard licences are handled automatically. '
-                'Models with additional terms ask for agreement before installation.')
+                'The setup terminal asks whether to install for a notice and asks for '
+                'agreement when required.')
         import content_models as cm
         try:
             from kilix_sdk._content_runtime import apps_root
@@ -193,8 +194,9 @@ class ModelWizard(wm.Window):
         count = sum(len(plan['models']) for plan in plans.values())
         self.add(W.Label(18, 20, 'Model choices saved'))
         self.text(f'{count} selected models await installation. '
-                  'Standard licences are handled automatically. Additional terms '
-                  'ask for agreement; declining skips the affected models.', 55, limit=5)
+                  'Standard licences are handled automatically. The setup terminal asks '
+                  'whether to install for a notice and asks for agreement when required. '
+                  'Declining skips the affected models.', 55, limit=5)
         self.text('The setup terminal opens as a box inside this desktop. It asks its '
                   'questions first, licences and the dictation microphone, then downloads. '
                   'Closing it leaves unfinished setup available for retry.', 155, limit=3)
