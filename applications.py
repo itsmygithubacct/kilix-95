@@ -104,12 +104,12 @@ def model_records(assets, decisions, *, local_models=None):
         if no_loop and (binary := executable("kilix-llm", "KILIX_LLM_PREFIX")):
             weights = str(no_loop / (NO_LOOP_MODEL + ".gguf"))
             rows.append(command_record(
-                "llm-chat-no-loop", "LLM Chat (Qwen 0.8B no-loop)", "chat",
+                "llm-chat-no-loop", "LLM Chat (no-loop)", "chat",
                 [binary, "chat", "--model-id", NO_LOOP_MODEL, "--model", weights,
                  "--gpu-layers", "0"]))
             if avatar := executable("kilix-avatar", "KILIX_AVATAR_PREFIX"):
                 rows.append(command_record(
-                    "avatar-no-loop", "Kilix Avatar (Qwen 0.8B no-loop)", "avatar",
+                    "avatar-no-loop", "Kilix Avatar (no-loop)", "avatar",
                     [avatar, "--chat", "--model", NO_LOOP_MODEL, "--model-file", weights]))
     if groups.get("dictation"):
         whisper = next(((a, p) for a, p in groups["dictation"]

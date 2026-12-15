@@ -1,3 +1,10 @@
+kilix-95 (0.2.3+packaging7+capture1+wizard1+power1+menu1) UNRELEASED; urgency=medium
+
+  * Identify the two no-loop launchers by application and mode in Programs.
+    Keep the existing model IDs and launch arguments.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Tue, 15 Dec 2026 02:16:10 -0000
+
 kilix-95 (0.2.3+packaging7+capture1+wizard1+power1) UNRELEASED; urgency=medium
 
   * Open the shutdown dialog for Pleb power-button requests.

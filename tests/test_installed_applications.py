@@ -63,12 +63,12 @@ def no_loop_gguf_adds_kilix_llm_chat_and_avatar_beside_existing_rows():
         assert ("kilix-llm", "KILIX_LLM_PREFIX") in seen
         assert "kilix-bonsai-chat" not in {name for name, *_ in seen}
         chat, avatar = by_id["llm-chat-no-loop"], by_id["avatar-no-loop"]
-        assert (chat["label"], chat["icon"]) == ("LLM Chat (Qwen 0.8B no-loop)", "chat")
+        assert (chat["label"], chat["icon"]) == ("LLM Chat (no-loop)", "chat")
         assert chat["argv"] == ("/bin/kilix-llm", "chat", "--model-id", "qwen-0.8b-no-loop-02",
                                 "--model", weights, "--gpu-layers", "0")
         # Thinking mode stays off: the 0.8B does worse with it (kilix-llm warns on --think).
         assert "--think" not in chat["argv"] and "--think" not in avatar["argv"]
-        assert (avatar["label"], avatar["icon"]) == ("Kilix Avatar (Qwen 0.8B no-loop)", "avatar")
+        assert (avatar["label"], avatar["icon"]) == ("Kilix Avatar (no-loop)", "avatar")
         assert avatar["argv"] == ("/bin/kilix-avatar", "--chat", "--model", "qwen-0.8b-no-loop-02",
                                   "--model-file", weights)
         # Bonsai, Ollama and the no-loop rows coexist with distinct ids and labels.
@@ -78,6 +78,9 @@ def no_loop_gguf_adds_kilix_llm_chat_and_avatar_beside_existing_rows():
         assert by_id["llm-chat"]["argv"] == ("/bin/kilix-bonsai-chat",)
         assert by_id["avatar"]["argv"] == ("/bin/kilix-avatar", "--chat", "--model", "sample:1b")
         assert {"llm-chat-no-loop", "avatar-no-loop"} <= by_id.keys()
+        for item in (chat, avatar):
+            assert by_id[item["id"]]["label"] == item["label"]
+            assert "qwen" not in item["label"].casefold()
         assert len({r["id"] for r in rows}) == len({r["label"].casefold() for r in rows}) == len(rows)
         # An Ollama chat asset still offers Bonsai's chat, as before.
         rows, _ = A.model_records([(model("qwen3.5-4b", "kilix-ollama"), Path("/models/q"))], {},
