@@ -32,6 +32,14 @@ date/time, battery, the `auto`/`always`/`off` pane-CPU and pane-memory sides,
 synchronized-input keyboard button, font-size,
 four-way split, maximize, close, and every Kilix game.
 
+On Kilix versions with camera support, **Top bar** has two personal settings.
+**Show camera widget** displays the icon when a camera is connected.
+**Allow Kilix previews** lets you start a local preview from the camera menu.
+Both default to enabled. Neither starts the camera or changes access for other
+apps. On Plebian-OS, right-click the camera icon or run
+`kilix settings --widget camera` to change access for all apps and users.
+That change requires administrator approval.
+
 The **Session logs** tab controls Kilix's default-on pane transcripts: whether
 output is recorded at all, whether kitty graphics payloads are elided to a
 marker or kept verbatim, and the per-pane size budget (`2M`/`8M`/`32M`/`128M`).

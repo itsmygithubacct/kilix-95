@@ -1,3 +1,10 @@
+kilix-95 (0.2.3+packaging7+capture1+wizard1+power1+menu1+camera1) UNRELEASED; urgency=medium
+
+  * Offer separate top bar preferences for the camera widget and previews
+    when the Kilix settings API supports them.
+
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Wed, 16 Dec 2026 19:49:19 -0000
+
 kilix-95 (0.2.3+packaging7+capture1+wizard1+power1+menu1) UNRELEASED; urgency=medium
 
   * Identify the two no-loop launchers by application and mode in Programs.

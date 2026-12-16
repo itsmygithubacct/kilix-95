@@ -2,6 +2,12 @@
 
 Release history of the Kilix 95 desktop provider, newest first. Moved from the [README](../README.md); the text is unchanged. Release tags for this repository are created by the coordinated Plebian-OS release procedure.
 
+## Changes for 0.2.4
+
+Settings → Top bar includes separate controls for the camera widget and
+Kilix previews on supported hosts. The [camera menu](settings.md) controls
+system access with administrator approval on Plebian-OS.
+
 ## 0.2.2.1 maintenance candidate
 
 Model Setup removes submitted administrator passwords from terminal output before displaying or saving the diagnostic transcript, including echoes split across reads.

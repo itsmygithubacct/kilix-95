@@ -242,6 +242,32 @@ with conf("font_size 12\n") as path:
     assert "KILIX_CHROME_NETWORK" not in read(path)
 
 
+# The widget and preview are independent, even on a small desktop. An older
+# SDK must not get an unknown key in either settings.conf or kitty.conf.
+with conf("font_size 12\n") as path:
+    d = H.make_desk(size=(640, 480))
+    apps.open(d, "settings", None)
+    win = H.find_window(d, "SettingsWin")
+    win._switch_tab(settings.FORM_PAGES.index(settings.TOP_BAR))
+    shared = settings.shared_settings
+    camera_keys = ("KILIX_CHROME_CAMERA", "KILIX_CAMERA_PREVIEW")
+    for key in camera_keys:
+        assert (key in win.fields) == (key in shared.MANAGED_KEYS)
+    if all(key in shared.MANAGED_KEYS for key in camera_keys):
+        widget, preview = (win.fields[key][1] for key in camera_keys)
+        assert widget.checked and preview.checked
+        x, y = win.client_origin()
+        for field, expected in ((preview, ("1", "0")), (widget, ("0", "0")),
+                                (preview, ("0", "1")), (widget, ("1", "1"))):
+            win.set_focus(field)
+            assert field.visible
+            H.click(d, x + field.x + 6, y + field.y + 6)
+            win._apply()
+            saved = shared.load(win.shared_path)
+            assert tuple(saved[key] for key in camera_keys) == expected
+            assert read(path) == "font_size 12\n"
+
+
 # Weather uses the host's shared contract, including the internal refresh
 # nonce. The button refreshes the saved ZIP, not an unapplied edit.
 with conf("# preserve\nfont_size 12\n") as path:

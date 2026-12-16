@@ -86,6 +86,11 @@ TOP_BAR = [
     (shared_settings.TEMPERATURE_UNIT_KEY, "Temperature units", "choice",
      list(shared_settings.TEMPERATURE_UNIT_CHOICES)),
     ("KILIX_CHROME_VOLUME", "Volume", "bool", "1"),
+    # These are personal preferences. Only the camera menu changes system access.
+    *(item for item in (
+        ("KILIX_CHROME_CAMERA", "Show camera widget", "bool", "1"),
+        ("KILIX_CAMERA_PREVIEW", "Allow Kilix previews", "bool", "1"),
+    ) if item[0] in shared_settings.MANAGED_KEYS),
     ("KILIX_CHROME_NETWORK", "Network / Wi-Fi", "bool", "1"),
     ("KILIX_CHROME_CALENDAR", "Calendar", "bool", "1"),
     ("KILIX_CHROME_CLOCK", "Date and time", "bool", "1"),
