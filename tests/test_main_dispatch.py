@@ -5,6 +5,17 @@ import theme as T
 import main as desk_main
 
 
+def terminal_desk(term):
+    # A terminal starts the real application inventory in a daemon thread.
+    # Finish it before these tests patch the clock or tear down the sandbox.
+    desk = desk_main.Desk(term=term)
+    worker = desk.shell._application_worker
+    if worker is not None:
+        worker.join(timeout=5)
+        assert not worker.is_alive(), "application scan did not finish"
+    return desk
+
+
 class FakeTerm:
     def __init__(self, cols=80, rows=24, cell_w=8, cell_h=16):
         self.cols, self.rows = cols, rows
@@ -212,7 +223,7 @@ def test_frame_files_are_private():
     import stat
 
     t = FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8)
-    d = desk_main.Desk(term=t)
+    d = terminal_desk(term=t)
     try:
         # More than the old eight-slot ring proves that every full placement
         # gets a new pathname for the lifetime of this private frame dir.
@@ -241,7 +252,7 @@ def test_damage_updates_do_not_starve_full_placement_recovery():
     from unittest.mock import patch
 
     term = FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8)
-    desk = desk_main.Desk(term=term)
+    desk = terminal_desk(term=term)
     try:
         with patch.object(desk_main.time, 'time', return_value=100):
             desk.blit(force_full=True)
@@ -267,7 +278,7 @@ def test_startup_keepalive_still_repeats_full_placements():
     from unittest.mock import patch
 
     term = FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8)
-    desk = desk_main.Desk(term=term)
+    desk = terminal_desk(term=term)
     try:
         with patch.object(desk_main.time, 'time', return_value=100):
             desk.blit(force_full=True)
@@ -303,7 +314,7 @@ def test_frame_reaper_removes_orphans_but_preserves_other_entries():
         f.write(b"outside-frame-root")
     os.symlink(target, link)
 
-    d = desk_main.Desk(term=FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8))
+    d = terminal_desk(term=FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8))
     try:
         d._frame_path("full", 1)             # first frame reaps old owners
         assert not os.path.exists(orphan), "unlocked orphan was not reaped"
@@ -323,7 +334,7 @@ def test_frame_reaper_preserves_live_locked_directory():
 
     t1 = FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8)
     t2 = FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8)
-    d1, d2 = desk_main.Desk(term=t1), desk_main.Desk(term=t2)
+    d1, d2 = terminal_desk(term=t1), terminal_desk(term=t2)
     try:
         first = d1._frame_path("full", 1)
         with open(first, "wb") as f:
@@ -348,7 +359,7 @@ def test_frame_cleanup_survives_terminal_restore_failure():
             raise BrokenPipeError("terminal disappeared")
 
     term = BrokenRestore(cols=4, rows=3, cell_w=8, cell_h=8)
-    d = desk_main.Desk(term=term)
+    d = terminal_desk(term=term)
     d.blit(force_full=True)
     frame_dir = d._frame_dir
     # Keep an independent handle to the inode: another thread may reuse the
@@ -385,7 +396,7 @@ def test_early_startup_exit_still_restores_terminal():
             self.restores += 1
 
     term = RestoringTerm()
-    d = desk_main.Desk(term=term)
+    d = terminal_desk(term=term)
 
     def exit_during_startup():
         raise SystemExit(0)
@@ -411,7 +422,7 @@ def test_frame_path_collisions_fail_closed():
 
     # A collision on the next full-frame leaf must not truncate or announce it.
     t = FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8)
-    d = desk_main.Desk(term=t)
+    d = terminal_desk(term=t)
     try:
         full = d._frame_path("full", 1)
         reserve(full)
@@ -429,7 +440,7 @@ def test_frame_path_collisions_fail_closed():
 
     # The damage-band transport has the same exclusive-create guarantee.
     t = FakeTerm(cols=4, rows=3, cell_w=8, cell_h=8)
-    d = desk_main.Desk(term=t)
+    d = terminal_desk(term=t)
     try:
         d.blit(force_full=True)
         band = d._frame_path("band", 1)
