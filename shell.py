@@ -762,6 +762,14 @@ class Shell:
                 return cand
         return None
 
+    def refresh_route(self):
+        """Follow this pane to the terminal that replaced the one it opened in."""
+        if frontend_context is not None and os.environ.get("KITTY_LISTEN_ON"):
+            try:
+                frontend_context.refresh()
+            except ValueError:      # not provably our pane; keep the route
+                pass
+
     def _kitten_remote(self, kitten, command):
         if frontend_context is not None:
             frontend_context.refresh()

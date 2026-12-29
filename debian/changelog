@@ -1,8 +1,9 @@
 kilix-95 (0.2.4) UNRELEASED; urgency=medium
 
   * Set the coordinated version for Plebian-OS 0.2.4.
+  * Reload the current terminal when Settings are saved in a restored pane.
 
- -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Fri, 25 Dec 2026 11:26:17 +0000
+ -- itsmygithubacct <itsmygithubacct@users.noreply.github.com>  Tue, 29 Dec 2026 00:57:21 +0000
 
 kilix-95 (0.2.3+packaging7+capture1+wizard1+power1+menu1+camera1) UNRELEASED; urgency=medium
 
